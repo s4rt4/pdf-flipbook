@@ -4,6 +4,9 @@ Sebuah aplikasi web *front-end* sederhana untuk melihat file PDF sebagai *flipbo
 
 Proyek ini dibuat dengan Vanilla JavaScript, menggunakan **pdf.js** untuk me-render PDF dan **Page-Flip.js** untuk membuat animasi buku.
 
+## 🚀 Live Demo
+
+🔗 **Coba aplikasinya di sini: [https://s4rt4.github.io/pdf-flipbook/](https://s4rt4.github.io/pdf-flipbook/)**
 
 
 ---
@@ -11,11 +14,11 @@ Proyek ini dibuat dengan Vanilla JavaScript, menggunakan **pdf.js** untuk me-ren
 ## ✨ Fitur
 
 -   📂 **Unggah PDF:** Muat file PDF apa pun dari komputer Anda.
--   📖 **Animasi Balik Halaman:** Interaksi membalik halaman yang mulus.
--    layout **Tata Letak Majalah:** Halaman pertama ditampilkan sebagai halaman tunggal di sebelah kanan, diikuti oleh dua halaman (kiri-kanan) untuk sisa dokumen.
+-   📖 **Animasi Balik Halaman:** Interaksi membalik halaman yang mulus menggunakan *library* Page-Flip.
+-    layout **Tata Letak Majalah:** Halaman pertama ditampilkan sebagai halaman tunggal di sebelah kanan (`showCover: false`), diikuti oleh dua halaman (kiri-kanan) untuk sisa dokumen.
 -   🔎 **Kontrol Zoom:** Perbesar dan perkecil tampilan untuk keterbacaan yang lebih baik.
 -   ✈️ **Navigasi Cepat:** Lompat langsung ke nomor halaman tertentu.
--   💅 **Antarmuka Bersih:** Antarmuka minimalis dengan *navbar* gelap yang fungsional.
+-   🚫 **Antarmuka Bersih:** Semua tombol navigasi panah (baik *custom* maupun bawaan *library*) telah disembunyikan menggunakan CSS untuk tampilan yang bersih dan minimalis.
 
 ---
 
@@ -34,7 +37,7 @@ Proyek ini dibuat dengan Vanilla JavaScript, menggunakan **pdf.js** untuk me-ren
 2.  **Unggah File:** Saat pengguna memilih file, `FileReader` membaca file sebagai `ArrayBuffer`.
 3.  **Render PDF.js:** `pdfjsLib.getDocument()` mem-parsing data PDF. Skrip kemudian melakukan *looping* untuk setiap halaman.
 4.  **Pembuatan Canvas:** Untuk setiap halaman PDF, sebuah elemen `<canvas>` dibuat. Halaman tersebut di-render ke kanvas menggunakan `page.render()`.
-5.  **Inisialisasi Page-Flip:** Setiap kanvas dibungkus dalam `<div class="page">`. Setelah semua halaman di-render, *library* `St.PageFlip` diinisialisasi untuk mengambil semua elemen `.page` tersebut dan menyusunnya menjadi buku yang interaktif.
+5.  **Inisialisasi Page-Flip:** Setiap kanvas dibungkus dalam `<div class="page">` dan diberi *style* `width: 100%` agar responsif. Setelah semua halaman di-render, *library* `St.PageFlip` diinisialisasi dengan ukuran tetap (`width: 600`, `height: 800`) untuk mengambil semua elemen `.page` tersebut dan menyusunnya menjadi buku yang interaktif.
 6.  **Kontrol:**
     -   **Zoom:** Mengubah properti CSS `transform: scale()` pada elemen pembungkus (`#flipbook`).
     -   **Lompat Halaman:** Memanggil metode API `pageFlip.flip(pageNum)`.
@@ -43,19 +46,19 @@ Proyek ini dibuat dengan Vanilla JavaScript, menggunakan **pdf.js** untuk me-ren
 
 ## 📦 Instalasi & Penggunaan
 
-Proyek ini adalah aplikasi web statis murni. Tidak diperlukan *build step* atau *dependency* (selain CDN).
+Proyek ini adalah aplikasi web statis murni. Tidak diperlukan *build step*.
 
 1.  **Clone repositori ini:**
     ```bash
-    git clone [https://github.com/USERNAME_ANDA/NAMA_REPO_ANDA.git](https://github.com/USERNAME_ANDA/NAMA_REPO_ANDA.git)
+    git clone [https://github.com/s4rt4/pdf-flipbook.git](https://github.com/s4rt4/pdf-flipbook.git)
     ```
 2.  **Masuk ke direktori:**
     ```bash
-    cd NAMA_REPO_ANDA
+    cd pdf-flipbook
     ```
 3.  **Jalankan di server lokal:**
     Buka file `index.html` di browser Anda.
 
-    💡 **Catatan Penting:** Karena kebijakan keamanan browser (CORS) terkait *Web Workers* (`pdf.worker.min.js`), Anda mungkin perlu menjalankan proyek ini menggunakan server lokal. Mengklik dua kali `index.html` (protokol `file:///`) kemungkinan besar akan gagal memuat *worker* PDF.
+    💡 **Catatan Penting:** Karena kebijakan keamanan browser (CORS) terkait *Web Workers* (`pdf.worker.min.js`), Anda harus menjalankan proyek ini menggunakan server lokal. Membuka `index.html` secara langsung (protokol `file:///`) akan gagal memuat *worker* PDF.
 
     Cara termudah adalah menggunakan ekstensi **"Live Server"** di Visual Studio Code.
