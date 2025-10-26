@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Flipbook Viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/page-flip/dist/css/page-flip.css">
+</head>
+<body>
+  <nav class="navbar">
+    <label class="upload-btn">
+      Upload PDF
+      <input type="file" id="pdf-upload" accept="application/pdf" hidden>
+    </label>
+    <div class="page-info">
+      Page: <span id="current-page">0</span> / <span id="total-pages">0</span>
+    </div>
+    <div class="jump">
+      <input type="number" id="jump-input" placeholder="Go to page">
+      <button id="jump-btn">Go</button>
+    </div>
+    <div class="zoom-controls">
+      <button id="zoom-in">+</button>
+      <button id="zoom-out">-</button>
+    </div>
+    </nav>
+
+  <div id="flipbook-wrapper">
+    <div id="flipbook" class="flipbook"></div>
+    </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f4f6f9;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #1e293b;
+  color: white;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.upload-btn {
+  background: #3b82f6;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+.upload-btn:hover {
+  background: #2563eb;
+}
+
+.page-info {
+  font-size: 14px;
+}
+
+.jump input {
+  width: 80px;
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.jump button,
+.zoom-controls button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.jump button:hover,
+.zoom-controls button:hover {
+  background: #2563eb;
+}
+
+.zoom-controls button {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#flipbook-wrapper {
+  position: relative;
+  display: inline-block; /* Tetap inline-block */
+  margin: 20px auto; /* Memberi jarak dari navbar */
+}
+
+/* flipbook isi PDF */
+#flipbook {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Style untuk .nav-btn dihapus */
+
+/* Menyembunyikan navigasi bawaan library Page-Flip */
+.stf-desktop-nav,
+.stf-mobile-nav,
+.stf__nav,
+.stf-button-prev,
+.stf-button-next,
+.stf__controls {
+  display: none !important;
+}
